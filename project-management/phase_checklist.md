@@ -1,6 +1,6 @@
 # Checklist các giai đoạn PayRecon
 
-[Bảng trạng thái](phase_status.md) ghi tiến độ hiện tại. Checklist ghi công việc, đầu vào, đầu ra, tiêu chí nghiệm thu và bằng chứng cho từng giai đoạn. PO đã nghiệm thu Giai đoạn 0. Phân bổ công việc và tiêu chí chi tiết của các giai đoạn 1–8 vẫn là `PROPOSED`. PO sẽ xác định phạm vi Demo MVP/Pilot qua DEC-001 trong [Sổ quyết định](decision_log.md).
+[Bảng trạng thái](phase_status.md) ghi tiến độ hiện tại. PO đã nghiệm thu Giai đoạn 0 và 1. Phạm vi và tiêu chí chi tiết của Giai đoạn 2–8 còn `PROPOSED`.
 
 ## Giai đoạn 0
 
@@ -30,8 +30,9 @@
 
 - **Đầu vào** — Hai tài liệu 8 tuần và 16 tuần, kết quả TASK-000 và câu hỏi tại DEC-001.
 - **Công việc và đầu ra** — Phân tích nghiệp vụ đối soát của doanh nghiệp Việt Nam, mô tả người sử dụng, quy trình hiện tại, vấn đề cần giải quyết và ranh giới Demo MVP/Pilot.
-- **Tiêu chí nghiệm thu dự kiến** — PO xác nhận người dùng, mục tiêu, đầu ra thuộc MVP và những việc để sau. Phạm vi được chọn có căn cứ tại DEC-001.
-- **Bằng chứng nghiệm thu** — Chờ bản phạm vi và xác nhận của PO.
+- **Tiêu chí nghiệm thu** — PO xác nhận người dùng, mục tiêu, đầu ra thuộc MVP và những việc để sau theo [DEC-001](decision_log.md#dec-001).
+- **Đầu ra đã nghiệm thu** — [Phân tích nghiệp vụ](../docs/phase_1_business_analysis.md) và [phạm vi Demo MVP theo KH8](../docs/phase_1_mvp_scope.md).
+- **Kết quả HUMAN UAT** — AC-01 (người dùng và vấn đề), AC-02 (lựa chọn phạm vi), AC-03 (ranh giới MVP) và AC-04 (các điểm còn mở) đều `PASS` trong phạm vi tài liệu. AC-05 (nghiệm thu và bàn giao) `PASS` theo quyết định của PO ngày 08/12/2026. [Quyết định đóng Giai đoạn 1](phase_status.md#căn-cứ-cập-nhật) · [CHG-008](change_log.md).
 
 ## Giai đoạn 2
 

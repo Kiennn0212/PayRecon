@@ -6,16 +6,16 @@ Ví dụ, cửa hàng ghi nhận một đơn hàng 500.000 đồng, còn bảng 
 
 ## Hiện trạng và phạm vi
 
-**Giai đoạn 0 · Khởi tạo và quản trị · `DONE`.** Ngày 22/11/2026, Project Owner (PO) đã nghiệm thu TASK-000D và chấp nhận commit khởi tạo trên GitHub. Các giai đoạn 1–8 vẫn là `NOT_STARTED`. Phần mềm đối soát chưa được triển khai. [Trạng thái các giai đoạn](project-management/phase_status.md)
+**Giai đoạn 0–1 `DONE`. Giai đoạn 2–8 `NOT_STARTED`.** Ngày 08/12/2026, PO nghiệm thu phân tích nghiệp vụ và phạm vi MVP. Phần mềm đối soát chưa được triển khai. [Trạng thái các giai đoạn](project-management/phase_status.md)
 
-Hai phạm vi dưới đây đang chờ BA/Project Owner (PO) quyết định tại **DEC-001**, trạng thái `PROPOSED`.
+**DEC-001 `APPROVED` — A, Demo MVP theo KH8.** ĐH16 là định hướng phát triển chưa cam kết triển khai. [Phạm vi được nghiệm thu](docs/phase_1_mvp_scope.md)
 
 | Phạm vi tham khảo | Bài toán dự kiến |
 |---|---|
 | Demo MVP 8 tuần | Minh họa đối soát theo lô giữa giao dịch nội bộ và bảng giao dịch hoặc quyết toán của đối tác trên hai tệp CSV giả lập. |
 | Định hướng Pilot 16 tuần | Khảo sát quy trình của cửa hàng, phát triển MVP và thử nghiệm với người dùng quy trình đối chiếu đơn hàng với sao kê chuyển khoản hoặc QR. |
 
-Khóa ghép, cách so sánh số tiền trước và sau phí, mốc thời gian, xử lý trùng và cách tính tỷ lệ khớp đang chờ DEC-002 đến DEC-007. Cấu trúc ứng dụng và công nghệ đang chờ DEC-008 và DEC-009. [Sổ quyết định](project-management/decision_log.md)
+DEC-002–DEC-009 vẫn `PROPOSED`, bao gồm quy tắc nghiệp vụ, KPI, cấu trúc ứng dụng và công nghệ. [Sổ quyết định](project-management/decision_log.md)
 
 ## Quy ước dữ liệu
 
