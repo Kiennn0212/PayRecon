@@ -6,7 +6,7 @@ Ví dụ, cửa hàng ghi nhận một đơn hàng 500.000 đồng, còn bảng 
 
 ## Hiện trạng và phạm vi
 
-**Giai đoạn 0–1 `DONE`. Giai đoạn 2–8 `NOT_STARTED`.** Ngày 08/12/2026, PO nghiệm thu phân tích nghiệp vụ và phạm vi MVP. Phần mềm đối soát chưa được triển khai. [Trạng thái các giai đoạn](project-management/phase_status.md)
+Phase 2 `DONE` tại CHG-022 ngày 10/12/2026. TASK-002A–002F `DONE`, Phase 3 `NOT_STARTED`. Demo MVP có 20 yêu cầu, 26 BR, tám quyết định nghiệp vụ đã duyệt và 13 nhóm KPI. Hồ sơ ghi 206 UAT ID được AI kiểm chứng trên giấy. PO chấp nhận bàn giao 13 vấn đề OPEN theo điều kiện của từng mục. [Hồ sơ Phase 2](docs/README.md) · [Trạng thái](project-management/phase_status.md) · [Bằng chứng đóng giai đoạn](project-management/change_log.md).
 
 **DEC-001 `APPROVED` — A, Demo MVP theo KH8.** ĐH16 là định hướng phát triển chưa cam kết triển khai. [Phạm vi được nghiệm thu](docs/phase_1_mvp_scope.md)
 
@@ -15,7 +15,7 @@ Ví dụ, cửa hàng ghi nhận một đơn hàng 500.000 đồng, còn bảng 
 | Demo MVP 8 tuần | Minh họa đối soát theo lô giữa giao dịch nội bộ và bảng giao dịch hoặc quyết toán của đối tác trên hai tệp CSV giả lập. |
 | Định hướng Pilot 16 tuần | Khảo sát quy trình của cửa hàng, phát triển MVP và thử nghiệm với người dùng quy trình đối chiếu đơn hàng với sao kê chuyển khoản hoặc QR. |
 
-DEC-002–DEC-009 vẫn `PROPOSED`, bao gồm quy tắc nghiệp vụ, KPI, cấu trúc ứng dụng và công nghệ. [Sổ quyết định](project-management/decision_log.md)
+Tra phương án và bằng chứng PO tại [sổ quyết định](project-management/decision_log.md).
 
 ## Quy ước dữ liệu
 
