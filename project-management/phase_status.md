@@ -1,13 +1,13 @@
 # Trạng thái các giai đoạn PayRecon
 
-Giai đoạn 0–2 `DONE`. TASK-002A–002F `DONE`. Giai đoạn 3–8 `NOT_STARTED`. Bàn giao đặc tả Demo MVP theo CHG-022. Giai đoạn 3 chờ PO cấp quyền riêng.
+Giai đoạn 0–2 `DONE`. Giai đoạn 3 `DONE` WITH APPROVED EXCEPTIONS theo CHG-030. Đã đóng 6/6 task (100%), nghiệm thu 10/10 deliverable và 5/7 Phase AC (71,4%). Giai đoạn 4–8 `NOT_STARTED`.
 
 | Giai đoạn | Tên dự kiến | Trạng thái | Công việc và tiêu chí nghiệm thu |
 |---|---|---|---|
 | 0 | Khởi tạo và quản trị | `DONE` | [Checklist 0](phase_checklist.md#giai-đoạn-0) |
 | 1 | Xác định phạm vi MVP | `DONE` | [Checklist 1](phase_checklist.md#giai-đoạn-1) |
 | 2 | Đặc tả nghiệp vụ | `DONE` | [PLAN và tiêu chí Giai đoạn 2](phase_checklist.md#giai-đoạn-2) |
-| 3 | Đặc tả dữ liệu | `NOT_STARTED` | [Checklist 3](phase_checklist.md#giai-đoạn-3) |
+| 3 | Đặc tả dữ liệu | `DONE` | [CHG-030 · WITH APPROVED EXCEPTIONS](phase_checklist.md#đóng-phase-3-tại-chg-030) |
 | 4 | Thiết kế giải pháp | `NOT_STARTED` | [Checklist 4](phase_checklist.md#giai-đoạn-4) |
 | 5 | Xây dựng MVP | `NOT_STARTED` | [Checklist 5](phase_checklist.md#giai-đoạn-5) |
 | 6 | Kiểm thử tích hợp | `NOT_STARTED` | [Checklist 6](phase_checklist.md#giai-đoạn-6) |
@@ -40,5 +40,7 @@ Giai đoạn 0–2 `DONE`. TASK-002A–002F `DONE`. Giai đoạn 3–8 `NOT_STAR
 - **CHG-020 · 09/12/2026 · TASK-002E READY FOR UAT.** Reviewer: DRAFT REVIEW PASS. Product Owner duyệt [DEC-007](decision_log.md#dec-007) tại «PAYRECON — FINALIZE TASK-002E & PREPARE HUMAN UAT», mục 1, 3–11, 15. Hoàn thiện REV-E-01–06, BR-E-01–07 APPROVED và [13 nhóm KPI](../docs/phase_2_kpi_dictionary.md). AI kiểm tra trên giấy E01–43 và E44–49, 49/49 PASS. [HUMAN UAT E](../docs/phase_2_business_uat.md) PENDING. A–D DONE, F NOT_STARTED; P2-AC-01–07 chờ kiểm chứng cấp Phase.
 - **CHG-021 · 09/12/2026.** PO HUMAN UAT ACCEPT TASK-002E có điều kiện. E28/E49 và hồi quy đạt, E DONE. F đã kiểm 181 ID hồi quy và 25 ID tích hợp. [RTM, findings và P2-AC-01–07](../docs/phase_2_validation_report.md) · [Handoff](../docs/phase_2_business_to_data_handoff.md) · [Hai phiếu PO](../docs/phase_2_business_uat.md). F READY FOR UAT, chưa có quyết định nghiệm thu Phase 2.
 - **CHG-022 · 10/12/2026.** Reviewer FINAL REVIEW PASS WITH CONDITIONS. REV-F-06 đạt. PO nghiệm thu F rồi phê duyệt đóng Phase 2, P2-AC-01–07 ACCEPTED. Bàn giao 13 OQ OPEN với điều kiện Demo MVP. [Hai quyết định PO](../docs/phase_2_business_uat.md#nghiem-thu-phase-2) · [Handoff](../docs/phase_2_business_to_data_handoff.md).
+- **CHG-023 · 10/12/2026.** Tại «PAYRECON — PHASE 3 GOVERNANCE ACTIVATION», sau PLAN REVIEW PASS của ChatGPT Reviewer, PO xác nhận PLAN APPROVED và GOVERNANCE ACTIVATION AUTHORIZED. Giai đoạn 3 chuyển từ `NOT_STARTED` sang `IN_PROGRESS`. Quyền hiện tại chỉ gồm ba hồ sơ quản trị. Sáu task và các AC chờ nghiệm thu. [PLAN đã duyệt và các yêu cầu kiểm soát](phase_checklist.md#giai-đoạn-3) · [Nhật ký thay đổi](change_log.md).
+- **CHG-030 · 15/12/2026.** Sau ChatGPT Final Review Phase 3, PO duyệt chuyển Phase 3 từ IN_PROGRESS sang DONE WITH APPROVED EXCEPTIONS. P3-AC-03 PARTIAL và P3-AC-05 NOT_VERIFIED là hai ngoại lệ cấp phase. P3-AC-07 ACCEPTED khi PO ra quyết định closure riêng. [Quyết định cuối của PO](phase_checklist.md#đóng-phase-3-tại-chg-030) · [Change log](change_log.md).
 - Khi PO chỉ định thay đổi trạng thái, ghi giai đoạn, trạng thái cũ và mới, ngày và tham chiếu đến chỉ dẫn của PO tại mục này, rồi cập nhật dòng tương ứng trong bảng. Chỉ PO xác nhận `APPROVED` hoặc `DONE` và quyết định chuyển giai đoạn.
 - Đối chiếu căn cứ nghiệp vụ tại [Sổ quyết định](decision_log.md), thay đổi phạm vi tại [Nhật ký thay đổi](change_log.md) và thẩm quyền nghiệm thu tại [AGENTS.md](../AGENTS.md).

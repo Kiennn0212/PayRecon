@@ -1,6 +1,6 @@
 # Checklist các giai đoạn PayRecon
 
-[Bảng trạng thái](phase_status.md) ghi tiến độ hiện tại. PO đã nghiệm thu Giai đoạn 0 và 1, phê duyệt PLAN Giai đoạn 2 ngày 09/12/2026. Phạm vi và tiêu chí chi tiết của Giai đoạn 3–8 còn `PROPOSED`.
+[Bảng trạng thái](phase_status.md) ghi tiến độ hiện tại. Giai đoạn 0–2 đã được PO nghiệm thu. PO phê duyệt PLAN và kích hoạt Giai đoạn 3 tại CHG-023 ngày 10/12/2026. Phạm vi và tiêu chí chi tiết của Giai đoạn 4–8 còn `PROPOSED`.
 
 ## Giai đoạn 0
 
@@ -114,12 +114,286 @@ Theo REV-P2-04, mỗi vấn đề mở khi bàn giao phải ghi đủ (1) nội 
 
 ## Giai đoạn 3
 
-**Đặc tả dữ liệu**
+**Closure ngày 15/12/2026 · DONE WITH APPROVED EXCEPTIONS theo CHG-030.** Đã đóng 6/6 task và nghiệm thu 10/10 deliverable. Quyết định cuối cho từng Phase AC và điều kiện bàn giao ở [mục đóng Phase 3](#đóng-phase-3-tại-chg-030).
 
-- **Đầu vào** — Phạm vi, Business Rules đã duyệt và mô tả các nguồn dữ liệu trong phạm vi.
-- **Công việc và đầu ra** — Lập từ điển dữ liệu và đặc tả đầu vào. Ghi cấu trúc CSV/Excel theo nguồn, mã giao dịch dạng chuỗi, ngữ nghĩa số tiền và phí, mốc thời gian, múi giờ và cách truy về bản ghi gốc.
-- **Tiêu chí nghiệm thu dự kiến** — BA đối chiếu được ý nghĩa từng trường giữa hai nguồn. Quy tắc kiểm tra, chuẩn hóa, biểu diễn VND chính xác và xử lý thời gian được kiểm chứng bằng ví dụ giả lập theo quy tắc đã duyệt.
-- **Bằng chứng nghiệm thu** — Chờ đặc tả dữ liệu, ví dụ và xác nhận của PO.
+**Đặc tả dữ liệu · PLAN `APPROVED` · Giai đoạn `IN_PROGRESS` tại CHG-023.** Ngày 10/12/2026, sau PLAN REVIEW PASS của ChatGPT Reviewer, PO phê duyệt PLAN và cấp quyền kích hoạt governance theo «PAYRECON — PHASE 3 GOVERNANCE ACTIVATION». Mỗi task chờ PO giao riêng sau khi đầu vào phụ thuộc đã được nghiệm thu. Tại mốc kích hoạt, cả sáu task chưa bắt đầu và toàn bộ AC cấp task, cấp phase đều chờ nghiệm thu.
+
+**Đầu vào và phạm vi.** Demo MVP A theo KH8 dùng hai nguồn giao dịch giả lập I/P và chứng từ. [Handoff CHG-022](../docs/phase_2_business_to_data_handoff.md) bàn giao 20 REQ, 26 BR, 18 BDR, 11 DQ và 79 cặp BR–BDR (77 trực tiếp, 2 gián tiếp). DEC-001–007 và DEC-010 đã duyệt trong demo. OQ-F-01–13 tiếp tục OPEN theo owner và điều kiện chặn từng mục. Phase 3 đặc tả dữ liệu ở mức logic cho Reconciliation Results, Exception List, Source Traceability và Business Summary. Thiết kế giải pháp, cấu trúc và công nghệ thuộc Phase 4 (DEC-008/009 còn PROPOSED). Phát triển và kiểm thử phần mềm thuộc các giai đoạn triển khai sau.
+
+### Thứ tự thực hiện, tệp đầu ra và Acceptance Criteria cấp task
+
+| Task theo thứ tự | Trạng thái | Dependency | Tệp đầu ra đã duyệt | Acceptance Criterion và cách kiểm |
+|---|---|---|---|---|
+| TASK-003A — Source Specification & Logical Data Model | `DONE` | Handoff CHG-022 và PO giao A | `docs/phase_3_source_specification.md` | A-AC — Hai hợp đồng nguồn, chứng từ, owner, grain và cardinality có điều kiện. BA lần một cặp 1:1, một nhóm cạnh tranh và một dòng thiếu phía từ bản xuất qua gốc/lần xuất, ứng viên đến đơn vị đối soát. |
+| TASK-003B — Data Dictionary & Field Mapping | `DONE` | A | `docs/phase_3_data_dictionary.md` và `docs/phase_3_field_mapping.md` | B-AC — Đủ 18 BDR. Mỗi trường input và trường của bốn đầu ra có định nghĩa, grain, đơn vị, nguồn/phiếu hoặc phép suy dẫn, điều kiện dùng và nhánh thiếu/sai. BA kiểm hai chiều từ header nguồn đến trường đích. |
+| TASK-003C — Data Quality, Evidence, Lineage & Version | `DONE` | A–B | `docs/phase_3_data_quality_and_lineage.md` | C-AC — Mỗi DQ-01–11 có điều kiện đạt, ca đạt/lỗi, cách kiểm, ảnh hưởng và xử lý tiếp. Truy một số tổng, một Reason nhiều vị trí, một phía thiếu và một kết quả đổi giữa T0/T1. |
+| TASK-003D — Synthetic Data & Expected Results | `DONE` | A–C và PO cấp quyền tạo mẫu | `docs/phase_3_synthetic_verification_pack.md`, `data/sample/phase_3/internal_transactions.csv` và `data/sample/phase_3/provider_settlements.csv` | D-AC — Manifest nhận diện hai CSV raw, đầy đủ nội dung phiếu, version, hiệu lực, scope, kỳ và T. Chốt expected theo W trước actual. Mỗi dữ kiện cần cho ca dương có vị trí, mỗi ca âm chỉ rõ chứng cứ cố ý thiếu. |
+| TASK-003E — Traceability & Raw-to-Summary Verification | `DONE` — WITH APPROVED EXCEPTION | A–D | `docs/phase_3_traceability_matrix.md` và `docs/phase_3_validation_report.md` | E-AC — So đúng 79 cặp và loại T/G ở cả hai chiều. Từ cùng raw/evidence, dựng độc lập bốn đầu ra, tính lại 13 nhóm KPI và so actual/expected đến thành viên, khoản, vị trí, version. Mỗi sai khác có bằng chứng, tác động và kết quả xử lý. |
+| TASK-003F — HUMAN UAT & Handoff | `DONE` | A–E | `docs/phase_3_human_uat_and_handoff.md` | F-AC — Reviewer có thể tái kiểm. PO có dữ kiện, hướng dẫn và phiếu để rà trong hai vai trò, ghi kết quả từng P3-AC và quyết định cấp task/cấp phase. Handoff nhận diện đúng bản nghiệm thu và điều kiện còn mở. |
+
+### Nghiệm thu TASK-003A tại CHG-024
+
+Ngày 10/12/2026, theo «PAYRECON — TASK-003A CLOSURE», PO chấp nhận [đặc tả nguồn và mô hình dữ liệu logic](../docs/phase_3_source_specification.md) và cấp quyền đóng TASK-003A. Tiến độ nghiệm thu Giai đoạn 3 là **1/6 task** và **0/7 Phase AC**. P3-AC-01 tiếp tục chờ walkthrough 003F và quyết định của PO.
+
+| Mốc | Kết quả | Căn cứ |
+|---|---|---|
+| Phê duyệt PLAN chi tiết | PLAN APPROVED | PO duyệt phạm vi, A-AC và REV-003A-01–03 trước khi giao triển khai. |
+| Kiểm chứng tài liệu của AI | AI VERIFICATION PASS | §6 đối chiếu năm nhóm walkthrough F01, F09, F08, F10/F11 và F20 với fixture Phase 2. |
+| Review của ChatGPT Reviewer | CHATGPT REVIEW PASS | PO chấp nhận kết quả review và ba lưu ý chuyển tiếp dưới đây. |
+| HUMAN UAT của PO | HUMAN UAT ACCEPTED | PO trực tiếp nghiệm thu và chấp nhận 6/6 nội dung của phiếu TASK-003A. |
+| Quyết định nghiệm thu task | A-AC ACCEPTED · TASK-003A DONE | PO chấp nhận deliverable và nghiệm thu A-AC ngày 10/12/2026. |
+
+**Kết quả đối chiếu yêu cầu Reviewer trong phạm vi 003A**
+
+| Yêu cầu | Kết quả kiểm chứng |
+|---|---|
+| REV-P3-01 | Đạt phần 003A về owner, nguồn, grain và cardinality. F20 phân biệt Reason ở cấp đơn vị × mã với Reason Occurrence ở cấp đơn vị × mã × vị trí trong snapshot. Với A_VALUE, P(c)=0, A(c)=1, V(c)=2. |
+| REV-003A-01 | Đạt. Một Raw Occurrence liên hệ 0..1 Source Original đã chứng minh. F10/F11 kiểm riêng danh tính gốc và tính nguyên vẹn. |
+| REV-003A-02 | Đạt. Sáu chiều đánh giá truy được về BR, raw và chứng từ tại T. F06 có primary E_CONFLICT và outcome EXCEPTION dựa trên Timing. |
+| REV-003A-03 | Đạt. §7 của deliverable giữ nguyên A-AC chính thức và ghi riêng phương pháp đối chiếu. |
+
+**Ba lưu ý chuyển tiếp đã được PO chấp nhận.** Các mục này dành cho công việc sau closure, TASK-003A đã đủ điều kiện đóng.
+
+1. Tại TASK-003B/C, làm rõ cardinality hai chiều giữa Raw Occurrence và Candidate trong cùng snapshot.
+2. Khi lập Data Dictionary và Field Mapping, ghi tường minh danh tính Source Original đã xác minh hoặc chưa xác minh.
+3. Ưu tiên đường dẫn tương đối trong tài liệu repository để tăng khả năng bàn giao.
+
+TASK-003B–F chờ PO giao riêng. 13 OQ tiếp tục OPEN theo điều kiện carry-forward tại CHG-022. DEC-008/009 tiếp tục PROPOSED.
+
+### Nghiệm thu TASK-003B tại CHG-025
+
+Ngày 10/12/2026, theo «PAYRECON — TASK-003B GOVERNANCE CLOSURE», PO chấp nhận [Data Dictionary](../docs/phase_3_data_dictionary.md) và [Field Mapping](../docs/phase_3_field_mapping.md) sau targeted rework. PO nghiệm thu **B-AC ACCEPTED** và cấp quyền đóng **TASK-003B DONE**.
+
+| Mốc | Kết quả và bằng chứng |
+|---|---|
+| PLAN và quyền triển khai | PLAN APPROVED · IMPLEMENTATION AUTHORIZED theo phạm vi TASK-003B. |
+| AI Verification | AI VERIFICATION PASS ở cấp đặc tả. 86 Field ID và 86 Mapping ID, 410 quan hệ input → mapping khớp hai chiều. Cả 66 trường dùng trực tiếp trong bốn đầu ra đều có mapping. Số ID trùng, tham chiếu treo và vòng lặp phụ thuộc đều bằng 0. |
+| Traceability và độ phủ | 79 cặp BR–BDR (77 trực tiếp, 2 gián tiếp), 293 lượt viện dẫn hợp lệ. Đủ 18/18 BDR, có tham chiếu 11/11 DQ và bao phủ 13/13 nhóm KPI. |
+| Initial Review và targeted rework | ChatGPT Reviewer yêu cầu sửa REV-003B-05–07. AI hoàn thành targeted rework và đối chiếu lại W01–W10 với fixture Phase 2. REGRESSION VERIFICATION W01–W10 PASS ở cấp tài liệu. |
+| ChatGPT Reviewer | CHATGPT FINAL RE-REVIEW PASS sau rework. PO chấp nhận kết quả và cả bảy yêu cầu REV-003B-01–07. |
+| HUMAN UAT | HUMAN UAT ACCEPTED 6/6 nội dung do PO trực tiếp nghiệm thu ngày 10/12/2026. |
+
+| Yêu cầu | Kết quả trong phạm vi 003B | Căn cứ |
+|---|---|---|
+| REV-003B-01 | SATISFIED | Sổ Raw Occurrence bao quát cả vị trí đã gán và chưa gán Candidate, có locator và lý do cho nhánh chưa gán. |
+| REV-003B-02 | SATISFIED | Hai chỉ mục mapping khớp với các định nghĩa, từ input đến target và từ target về từng input. |
+| REV-003B-03 | SATISFIED | Data Dictionary §2 phân biệt bảy ngữ nghĩa giá trị. W04, W05 và W09 đối chiếu số 0 có căn cứ, thiếu dữ kiện và trường hợp ngoài miền. |
+| REV-003B-04 | SATISFIED | 13 nhóm KPI có miền áp dụng, thành viên và điều kiện công bố. OQ-F-09 giữ điều kiện chặn tại điểm giữa khi làm tròn. |
+| REV-003B-05 · Grain consistency | SATISFIED | Mỗi đơn vị × chiều × snapshot có một đánh giá. Mỗi đơn vị × mã × snapshot có một mã với các vị trí phát sinh. W08 cho A_VALUE có P(c)=0, A(c)=1, V(c)=2. |
+| REV-003B-06 · Unit membership | SATISFIED | FLD-A-009 và FM-A-28 nhận diện loại unit, tập Candidate, phía, cardinality và đường truy đến mọi Raw Occurrence trong snapshot. F10, F11 và F19 kiểm cặp, nhóm và thay đổi giữa hai snapshot. |
+| REV-003B-07 · KPI semantics | SATISFIED | Vai trò KPI-02–06 khớp DEC-007. Trên W, KPI-12 có H=8, hai tổng bằng 172801 giây, hai trung bình bằng 21600,125 giây và max độ lớn bằng 172801 giây. |
+
+**REV-P3-01 và ba lưu ý CHG-024.** PO chấp nhận phần 003B về owner, nguồn cung cấp, grain và cardinality. Ba lưu ý đã được xử lý trong hai deliverable: (1) mỗi Raw Occurrence thuộc 0..1 Candidate tại một snapshot, mỗi Candidate truy được về 1..n Raw Occurrence cùng phía; (2) Data Dictionary và Field Mapping ghi rõ Source Original đã xác minh hoặc còn nghi vấn cùng căn cứ; (3) liên kết tài liệu repository dùng đường dẫn tương đối.
+
+**Bàn giao cho TASK-003C.** Khi PO giao task, dùng Field Mapping để kiểm các Raw Occurrence chưa gán Candidate, tính đầy đủ và hiệu lực của chứng từ, khoản Fee/Adjustment tranh chấp, Reason và việc chọn Primary Reason. Đối chiếu membership theo từng snapshot, kiểm grain để tránh nhân bản và lần từ mỗi KPI Contribution về raw cùng evidence. Giữ điều kiện giới hạn công bố khi dữ liệu thiếu hoặc căn cứ chưa đủ.
+
+**Trạng thái tại CHG-025.** Phase 3 IN_PROGRESS. PO đã nghiệm thu **2/6 task** (A và B) và **0/7 Phase AC**. P3-AC-02 cùng sáu Phase AC còn lại chờ quyết định cấp phase của PO. TASK-003C–F đều NOT_STARTED và chờ quyền triển khai riêng. OQ-F-01–13 tiếp tục OPEN theo điều kiện CHG-022. DEC-008/009 tiếp tục PROPOSED.
+
+### Nghiệm thu TASK-003C tại CHG-026
+
+Ngày 10/12/2026, theo «PAYRECON — TASK-003C GOVERNANCE CLOSURE», PO chấp nhận [Data Quality, Evidence, Lineage & Version Control](../docs/phase_3_data_quality_and_lineage.md), nghiệm thu **C-AC ACCEPTED** và cấp quyền đóng **TASK-003C DONE**. SHA-256 của bản nghiệm thu là `A21DA25816680959534B604297B2E2B80DA9B7DEB106725ECB0A1B4D0954CC52`.
+
+| Mốc | Kết quả và căn cứ |
+|---|---|
+| PLAN và quyền triển khai | PLAN APPROVED · IMPLEMENTATION AUTHORIZED cho TASK-003C và REV-003C-01–04. |
+| Kiểm chứng đặc tả của AI | AI VERIFICATION PASS. Tài liệu có 470 dòng, tám phần, 11/11 DQ gốc và 16 phép kiểm con. V01–V47 đủ 47 ID phân biệt. Actual khớp expected ở 47/47 lượt, gồm 23 lượt dữ kiện đạt DQ và 24 lượt dữ kiện hoặc tiền đề DQ FAIL được phát hiện và xử lý đúng. |
+| Đối chiếu 003B | 74 Field ID và 74 Mapping ID được tham chiếu hợp lệ trên baseline 86 Field ID, 86 Mapping ID và 410 quan hệ mapping. Báo cáo Codex xác nhận 18 liên kết tương đối có đích. |
+| Review độc lập cấp tài liệu | CHATGPT FULL REVIEW PASS. PO chấp nhận REV-003C-01–04 cùng lưu ý về C-AC dưới đây. |
+| HUMAN UAT của PO | HUMAN UAT ACCEPTED 6/6 nội dung ngày 10/12/2026. PO chấp nhận deliverable và nghiệm thu C-AC ở cấp task. |
+
+**Bốn walkthrough C-AC đã đạt**
+
+| Walkthrough | Kết quả được chấp nhận |
+|---|---|
+| A · Financial Lineage · F02 | Một khoản Fee 2000 VND và Adjustment +500 VND. Gross 100000 VND cho Expected Net = Actual Net = 98500 VND, residual 0. B21 kiểm độc lập hai phiếu của cùng một khoản phí, chỉ tính khoản một lần. |
+| B · Reason Lineage · F20 | Một Reconciliation Unit có primary M_MULTI và additional A_VALUE. A_VALUE dẫn về P/7 và P/8; P(c)=0, A(c)=1, V(c)=2. |
+| C · Missing Side · F08 | Unit 1:0, DT-D-04, INCONCLUSIVE, M_NO_P. Đường truy dẫn đến I1 và phạm vi P đã thực sự rà. |
+| D · Version Lineage · F19 | T0 có một nhóm 1:2, INCONCLUSIVE, B=0/1. T1 có một cặp 1:1, RECONCILED, B=1/1. Cả hai snapshot giữ đúng membership, raw và evidence tại T tương ứng, truy được P1 và P2. |
+
+| Yêu cầu Reviewer | Kết quả trong phạm vi 003C |
+|---|---|
+| REV-003C-01 | SATISFIED · PASS về nội dung C-AC. PO chấp nhận lưu ý governance bên dưới. |
+| REV-003C-02 | SATISFIED · Raw Integrity PASS. Đối chiếu header, locator, nhánh chưa gán và vùng raw lỗi trên từng phần tử. |
+| REV-003C-03 | SATISFIED · PASS về phân biệt kết quả kiểm DQ, Business Assessment và AI Verification. |
+| REV-003C-04 | SATISFIED · PASS về lineage, membership và grain qua bốn walkthrough và đối chứng E49/E51. |
+
+**Lưu ý governance về REV-003C-01.** Các bản PLAN lịch sử có cách diễn đạt C-AC khác nhau. Codex đã đối chiếu tại local và báo cáo câu C-AC trong deliverable khớp nguyên văn checklist hiện hành. ChatGPT Reviewer xác nhận nội dung đáp ứng đầy đủ yêu cầu nghiệp vụ; Reviewer chưa xác minh độc lập checklist tại local. PO chấp nhận lưu ý này. Quyết định closure bảo toàn nguyên văn C-AC hiện hành và toàn bộ tiêu chí đã duyệt.
+
+**Bàn giao từ CHG-024/025.** PO chấp nhận đủ 11/11 nội dung được đối chiếu ở §8 của deliverable: (1) cardinality hai chiều Raw Occurrence ↔ Candidate, (2) danh tính Source Original và tính nguyên vẹn, (3) raw chưa gán, (4) độ đầy đủ và hiệu lực evidence, (5) tranh chấp Fee/Adjustment, (6) Reason, Reason Occurrence và Primary Reason, (7) membership giữa các snapshot, (8) grain và kiểm soát nhân bản, (9) KPI Contribution truy về raw/evidence, (10) giới hạn công bố và (11) đường dẫn tương đối.
+
+**Phạm vi bàn giao khi PO giao riêng từng task**
+
+| Task nhận | Nội dung bàn giao |
+|---|---|
+| TASK-003D | Hai CSV synthetic theo source contract và Supporting Evidence tương ứng. Manifest xác định scope, C, T, version, raw locator, membership và snapshot tiền nhiệm. Bao phủ ca hợp lệ, thiếu, sai, tranh chấp, ngoài miền; kiểm kê header, Raw Occurrence và vùng lỗi. Chốt expected trước actual và lưu oracle riêng để input chỉ chứa raw/evidence. Outcome, reason và KPI kỳ vọng thuộc oracle. Giữ W và điều kiện chặn của các OQ liên quan. |
+| TASK-003E | Dựng actual độc lập trên cùng raw/evidence. Kiểm tính toàn vẹn byte của CSV và đối chiếu từng thành viên, khoản, vị trí, version trước số tổng. Kiểm raw-to-summary cho bốn đầu ra, traceability toàn phase, 13 nhóm KPI và điều kiện công bố. Ghi sai khác, đường truy còn thiếu và giới hạn kiểm chứng. |
+
+E40/F25 tái lập Summary từ chi tiết W; bằng chứng 003C dừng ở fixture và đặc tả. Việc kiểm toàn luồng trên một bộ raw/evidence đầy đủ thuộc 003D/E.
+
+**Trạng thái tại CHG-026.** Phase 3 IN_PROGRESS. PO đã nghiệm thu **3/6 task** (A, B, C) và **0/7 Phase AC**. P3-AC-03, P3-AC-06 và các Phase AC còn lại chờ quyết định cấp phase. TASK-003D–F đều NOT_STARTED và chờ PO cấp quyền triển khai. OQ-F-01–13 tiếp tục OPEN theo điều kiện CHG-022. DEC-008/009 tiếp tục PROPOSED.
+
+### Nghiệm thu TASK-003D và freeze tại CHG-027
+
+Ngày **11/12/2026**, theo «PAYRECON — TASK-003D GOVERNANCE CLOSURE & FREEZE», PO chấp nhận ba deliverable, nghiệm thu **D-AC ACCEPTED**, quyết định **TASK-003D DONE** và phê duyệt freeze phiên bản dưới đây. Câu chữ D-AC trong bảng task tiếp tục là căn cứ nghiệm thu.
+
+| Mốc đánh giá | Kết quả và người xác nhận |
+|---|---|
+| PLAN và triển khai | PO phê duyệt PLAN chi tiết và cấp quyền triển khai TASK-003D. |
+| Review và rework | ChatGPT Full Review yêu cầu MINOR REWORK. AI hoàn thành rework REV-003D-06–08. |
+| AI Verification | PASS 17/17 đối với tính toàn vẹn, khả năng tái lập và tính nhất quán của verification pack. |
+| ChatGPT Final Re-review | PASS sau rework. Reviewer xác minh nội dung nghiệp vụ; riêng đối chiếu nguyên văn D-AC với checklist local căn cứ vào báo cáo Codex. |
+| HUMAN UAT | PO thực hiện và xác nhận ACCEPTED 6/6 nội dung. |
+| Quyết định PO | D-AC ACCEPTED, REV-003D-01–08 SATISFIED, PO FREEZE APPROVED và TASK-003D DONE. |
+
+**Freeze record.** Dataset `DS-01`, scenario chuẩn `SC-00`, version `v1`, scope `A-12` thuộc Demo MVP A, kỳ C tháng 12/2026. T synthetic của fixture là `2026-12-31T23:59:59+07:00`. Ngày PO phê duyệt freeze là 11/12/2026. Trước khi ghi record, Codex đo lại các byte từ working tree và tái lập chỉ mục scenario theo §7 của pack. Cả 11 SHA-256 khớp bản Reviewer xác minh và PO phê duyệt.
+
+| File hoặc nội dung | Byte | SHA-256 |
+|---|---:|---|
+| [data/sample/phase_3/internal_transactions.csv](../data/sample/phase_3/internal_transactions.csv) | 556 | `833edb28943ad8d7d7a4b0aca8a1ddef39ef8ab5caebcc0abddddb9f2a8dcc92` |
+| [data/sample/phase_3/provider_settlements.csv](../data/sample/phase_3/provider_settlements.csv) | 579 | `283ed825656b33f0565269a0816270d75021db0cbb1932b038d03bc08832c39e` |
+| [docs/phase_3_synthetic_verification_pack.md](../docs/phase_3_synthetic_verification_pack.md) | 96134 | `0b3bf235a38cc41a1411c53d69b54fd968de795204369094151316a1bc176270` |
+| MANIFEST | 1373 | `bb8ee34b80191fecf0091fcbafbfa88338536e57b54149eb11a4f279094f677a` |
+| RAW | 717 | `448cb415d5191e48ba46ae697c33e93e5114533e9ce41987f38982a6b0c26ecf` |
+| EVIDENCE | 6222 | `8fd6e9246eea72f94f64bb0b09832f4f4684427de677802c787abb1af4a6b0c5` |
+| SCENARIOS | 37812 | `f76717c392ccf715befbbf0214a2ed29c732b9dc68e7752f38bc8fbfebcd9f8f` |
+| clean | 46124 | `8f4d67a8a781279112228c7b471afa336ea96233c2bb4a7bf63df7a0eb540ab3` |
+| delivery | 47259 | `118ea8c19475c59a916368cfecb986d2c0e6afe82adcfe10d54115928a3ab060` |
+| ORACLE | 28519 | `157ade3fef2881770d0120a0606dfd5a832b049404edef61b1cb50baff85b8a2` |
+| Chỉ mục raw scenario | 8583 | `f852fef68311362716d0f210016caafe691ccd3de872faa7241766118612529b` |
+
+Các body dùng UTF-8, LF và biên marker tại §7 của pack. `clean` nối MANIFEST → RAW → EVIDENCE → SCENARIOS; `delivery` nối CSV I → CSV P → clean. Chỉ mục raw là JSON canonical của các digest theo scenario, version và phía I/P. Freeze có hiệu lực quản trị theo các hash trên. Các nhãn DRAFT và READY FOR RE-REVIEW trong file thuộc bản đã trình duyệt; governance ghi nhận quyết định chính thức. Trạng thái Git của ba file tại thời điểm freeze là untracked, chưa có khóa kỹ thuật. Mọi sửa đổi sau freeze cần quyền riêng của PO, giữ bản cũ truy hồi được, tạo version mới, ghi lý do, phạm vi và tác động, review và freeze lại trước lần so actual. Giữ oracle đã chốt để điều tra mọi sai khác với actual.
+
+**Bằng chứng được nghiệm thu.** Hai header riêng và 18 Raw Occurrence (9 I, 9 P), 21 Evidence ID cơ sở. Bộ W có 8 cặp và 2 unit đánh giá phạm vi riêng, tổng 10 Reconciliation Unit, 60 đánh giá theo chiều và 5 vị trí phát sinh Reason. Oracle đặc tả Reconciliation Results, Exception List, Source Traceability, Business Summary và đủ 13 nhóm KPI. Catalog có 54 scenario, 58 snapshot kể cả 4 bản v2, không tính SC-00; 6 thao tác byte và 91 chỉ dẫn evidence disposition. Bằng chứng này xác minh verification pack; integrated actual và đối chiếu độc lập thuộc 003E.
+
+| Reviewer Requirement | Nội dung được PO chấp nhận · SATISFIED |
+|---|---|
+| REV-003D-01 | Bảo toàn D-AC và toàn bộ yêu cầu của PLAN; giới hạn đối chiếu local của Reviewer được ghi ở bảng mốc đánh giá. |
+| REV-003D-02 | Raw và evidence đủ locator, version, hiệu lực cho ca dương; ca âm nêu phần cố ý thiếu. |
+| REV-003D-03 | Reason Occurrence theo đúng unit × mã × vị trí; W có 5 vị trí, F20 phân biệt một mã tại hai vị trí. |
+| REV-003D-04 | Tái lập 54 scenario từ projection, literal và thao tác byte, truy được view về bản cha. |
+| REV-003D-05 | Chốt input/evidence, lập expected trước actual và định danh các phần bằng digest. |
+| REV-003D-06 | Sổ disposition ấn định KEEP, ADD, REMOVE, REPLACE và CONFLICT cho từng mục và snapshot; tái lập được bản trước khi đổi hiệu lực. |
+| REV-003D-07 | SC-19a phân biệt raw chưa gán, Candidate và unit theo chứng từ trong scope đã rà. |
+| REV-003D-08 | Có thể trích input sạch và tái lập thao tác byte mà không cần mở oracle. |
+
+**Giới hạn của SC-19a.** Tại T, R={I/2,P/2}, G={P/2}, U={I/2}. P/2 dẫn tới Candidate CP2 và unit UP; Ω quan sát={UP}. I/2 giữ raw, danh tính gốc, xác nhận nguyên vẹn và chứng từ hold, chờ chủ I xác minh phân bổ lô. Nhánh chưa gán chỉ lập mục DQ/lineage. UP là INCONCLUSIVE, primary M_NO_I trong tập đã ký phân bổ và đã rà tại T; việc giao dịch I có thực sự tồn tại vẫn chưa kết luận. B=0/1 và Uᵢ/I=1/1 chỉ trên phần đã rà. Mẫu coverage cấp cặp bằng 0 nên tỷ lệ chưa xác định. Hoãn công bố KPI toàn kỳ phụ thuộc phân bổ I/2. Kết quả trên chỉ áp dụng cho fixture SC-19a.
+
+**Bàn giao TASK-003E khi PO cấp quyền riêng.**
+
+1. Ma trận traceability kế thừa CHG-024/025/026 và 003D: 20 REQ, 26 BR, 18 BDR, 11 DQ, 79 cặp BR–BDR (77 trực tiếp, 2 gián tiếp), 16 MAP-D, 21 reason, 6 DT ID theo 7 bước, 13 nhóm KPI, 86 Field ID, 86 Mapping ID và 410 quan hệ input → mapping. Theo từng liên kết giữ grain, owner, membership, khoản, vị trí, lineage, snapshot, version và điều kiện carry-forward.
+2. Người giữ oracle kiểm digest trước giao, chuẩn bị workspace và ngữ cảnh riêng. Chỉ cung cấp hai CSV frozen, bốn body clean và các đoạn quy tắc cần thiết đã rà bỏ ví dụ tiết lộ đáp án. Kiểm quyền đọc repository, tài liệu và hội thoại chứa oracle. Ghi người tiếp cận, thời điểm, version và digest. Giữ riêng oracle chi tiết, W theo locator và báo cáo verification đến khi chốt actual. Nếu còn phơi lộ, ghi rõ mức độ và cách đối chứng độc lập; chỉ xác nhận mức cách ly đã kiểm được.
+3. Người dựng actual đi từ raw/evidence, chốt bốn đầu ra cùng digest actual trước khi mở oracle. Đối chiếu thành viên từng phía, khoản, vị trí, snapshot/version và lineage rồi mới so tổng, 13 KPI, coverage và điều kiện công bố. Ghi mọi sai khác, kể cả trường hợp tổng bằng nhau nhưng thành viên sai, tác động và giới hạn kiểm chứng.
+
+**Trạng thái tại CHG-027.** Phase 3 IN_PROGRESS. PO đã nghiệm thu **4/6 task** (A–D) và **0/7 Phase AC**. TASK-003E/F đều NOT_STARTED, chờ quyền riêng của PO. OQ-F-01–13 tiếp tục OPEN theo owner và điều kiện chặn hiện hành; DEC-008/009 tiếp tục PROPOSED. Quyền closure chỉ bao gồm hai cập nhật governance tại CHG-027.
+
+### Nghiệm thu TASK-003E tại CHG-028
+
+Ngày 15/12/2026, theo «PAYRECON — TASK-003E GOVERNANCE CLOSURE», PO đóng TASK-003E ở trạng thái **DONE — WITH APPROVED EXCEPTION**. ChatGPT Final Re-review ghi **PASS WITH APPROVED EXCEPTION**. PO thực hiện **HUMAN UAT 6/6 — ACCEPT WITH APPROVED EXCEPTION** và chấp nhận hai deliverable sau.
+
+| Deliverable được PO nghiệm thu | SHA-256 |
+|---|---|
+| [Traceability Matrix](../docs/phase_3_traceability_matrix.md) | `39ca95d21c812fa9e9b81e30ce02ea8c9881659566bcc2b0fb6f147d27deadf8` |
+| [Validation Report](../docs/phase_3_validation_report.md) | `fd68f14ba14b9878d80a95028e587597f101f762fed7310fc607a29bdffca713` |
+
+| Phạm vi bằng chứng | Kết quả tại closure |
+|---|---|
+| Quan hệ tài liệu | 79 tuple BR–BDR khớp hai chiều (77 T + 2 G). 86 Field ID, 86 Mapping ID và 410 cạnh dependency. |
+| UAT lịch sử và fixture | 206/206 UAT ID có truy vết tài liệu. 52/206 có dẫn chiếu fixture trực tiếp và 154/206 không có dẫn chiếu fixture trực tiếp. |
+| Raw projection và nghiệp vụ | 59/59 snapshot có raw projection checkpoint. 0/59 snapshot hoàn thành kiểm chứng nghiệp vụ toàn trình. Actual v1–v3 đều là PARTIAL DELIVERY. |
+| Ngoại lệ PO phê duyệt | 003E.3 expected/actual: NOT_PERFORMED. E-AC: PARTIAL vì mới đáp ứng phần truy vết. P3-AC-05: NOT_VERIFIED đối với raw-to-summary toàn trình. |
+
+**REV-003E-11 và REV-003E-12: SATISFIED.** Validation Report ghi riêng hai quyết định GATE 1. Codex CLI + MXC giữ kết luận isolation BLOCKED. Với Temporary Chat Unpersonalized, PO phê duyệt GATE 1 với mức độc lập có giới hạn. Sau actual v3, PO dừng kiểm chứng độc lập và đối chiếu expected/actual.
+
+**Carry-forward cho TASK-003F và các phase tiếp theo.** Bàn giao nguyên bản hai deliverable trên, custody của actual v1–v3 và ngoại lệ CHG-028. Mục 4 của [Validation Report](../docs/phase_3_validation_report.md) giữ bằng chứng, locator, rủi ro tồn dư và điều kiện kiểm lại đầy đủ cho từng finding. Cả bốn finding tiếp tục OPEN.
+
+| Finding | Bằng chứng và rủi ro còn lại | Điều kiện kiểm lại nếu PO mở lại phạm vi |
+|---|---|---|
+| REV-003E-07 · OPEN | 171 record evidence g dùng nhầm nội dung l do ghi đè các mục cùng EV ID. Có thể quy sai occurrence về Source Original hoặc Candidate. | Đối chiếu riêng g/l theo EV ID, item, dòng nguồn và snapshot cho đủ 171 record và các liên kết phụ thuộc. |
+| REV-003E-08 · OPEN | 22 ADD, 61 REPLACE và 5 CONFLICT thiếu issuer riêng (88 record). Thẩm quyền của lời xác nhận mới hoặc tranh chấp còn chưa rõ. | Đối chiếu từng lời với phiếu, issuer, phạm vi và hiệu lực. Giữ mở kết luận phụ thuộc nếu phiếu còn thiếu căn cứ. |
+| REV-003E-09 · OPEN | Một số source receipt kế thừa sai scope, version hoặc số dòng. Receipt I của SC-01a/v1 ghi 9 lần thay vì 1 dòng dữ liệu. Coverage và quyết định công bố có thể sai. | Rà receipt theo phía, scope/C/T/version, digest và số dòng. Phân biệt header-only, nguồn vắng, vùng chưa parse và kiểm riêng bốn biến thể có v2. |
+| REV-003E-10 · OPEN | 0/59 snapshot hoàn tất nghiệp vụ. Tính đúng của bốn đầu ra, 13 nhóm KPI, membership, khoản, vị trí, outcome và điều kiện công bố còn chưa được xác minh. | Hoàn tất và khóa independent actual trước khi mở oracle. So thành phần, version, giá trị, coverage và publication theo cùng scope/C/T/version trước khi kết luận. |
+
+**Trạng thái tại CHG-028.** Phase 3 IN_PROGRESS. TASK-003A–D DONE, TASK-003E DONE với ngoại lệ đã duyệt, TASK-003F NOT_STARTED. Tiến độ **5/6 task (83,3%)**. **0/7 Phase AC** được nghiệm thu, chờ PO quyết định cấp phase. OQ-F-01–13 tiếp tục OPEN cùng owner và điều kiện chặn hiện hành. PLAN TASK-003F chờ PO cấp quyền riêng.
+
+### Nghiệm thu TASK-003F tại CHG-029
+
+Ngày 15/12/2026, theo «PAYRECON — TASK-003F GOVERNANCE CLOSURE», PO chấp nhận [Phiếu HUMAN UAT và bàn giao Phase 3](../docs/phase_3_human_uat_and_handoff.md), nghiệm thu **F-AC: ACCEPTED** và cấp quyền đóng **TASK-003F: DONE**. SHA-256 của bản PO nghiệm thu là `c6a370c78e601e6c2aed75c2f239a401863b0df20980232bf312e8567e10d2a8`. Quyết định được ghi tại governance để giữ nguyên byte của bản F.
+
+| Nguồn xác nhận | Kết quả | Phạm vi |
+|---|---|---|
+| AI Verification | V01–V14 PASS | Kiểm tra tài liệu và tính toàn vẹn của bản F trình Reviewer. |
+| ChatGPT Final Review TASK-003F | PASS | REV-003F-01–03 SATISFIED. |
+| HUMAN UAT của PO | 7/7 PASS | HU-01 Direct Matching, HU-02 Gross/Net/Fee, HU-03 Evidence Conflict, HU-04 Version & Partition, HU-05 Business Summary, bổ sung A Data Quality và bổ sung B Publication. PO xác nhận đã rà hai vai trò và các grain trong phạm vi tài liệu. PO chưa cung cấp locator và nhận xét chi tiết. |
+
+**Quyết định từng Phase AC của PO ngày 15/12/2026.** Nguyên văn các tiêu chí nằm trong bảng Acceptance Criteria cấp Phase 3 bên dưới.
+
+| Tiêu chí | Quyết định PO | Phạm vi tại CHG-029 |
+|---|---|---|
+| P3-AC-01 | ACCEPTED | Hai vai trò, hai hợp đồng nguồn và các grain trong phạm vi tài liệu. |
+| P3-AC-02 | ACCEPTED | Data Dictionary, Field Mapping và đường truy của đặc tả. |
+| P3-AC-03 | PARTIAL | Có đặc tả DQ và fixture demo. Kiểm chứng thực thi toàn trình còn thiếu. |
+| P3-AC-04 | ACCEPTED | Truy vết tài liệu giữa yêu cầu, BR–BDR, field, DQ/DT/KPI/UAT, scenario và đầu ra. |
+| P3-AC-05 | NOT_VERIFIED | Ngoại lệ CHG-028. Chưa xác minh raw-to-summary toàn trình cho bốn đầu ra và 13 nhóm KPI. |
+| P3-AC-06 | ACCEPTED | Đặc tả và fixture demo thể hiện điều kiện giữ mở, chặn công bố và giới hạn OQ. Nghiệm thu P3-AC-04/06 chỉ trong phạm vi tài liệu và fixture demo; thực thi nghiệp vụ toàn trình vẫn chưa được xác minh. |
+| P3-AC-07 | PENDING | PO đã xác nhận HUMAN UAT và nghiệm thu task F. Phần quyết định đóng Phase 3 chờ PO sau Final Review. |
+
+**Bàn giao ngoại lệ cho Final Review Phase 3.** TASK-003E DONE WITH APPROVED EXCEPTION, E-AC PARTIAL. REV-003E-07–10 OPEN, REV-003E-11/12 SATISFIED. OQ-F-01–13 tiếp tục OPEN theo owner và điều kiện chặn hiện hành. Actual v1–v3 đều PARTIAL DELIVERY. 59/59 snapshot có raw projection checkpoint, 0/59 snapshot hoàn thành kiểm chứng nghiệp vụ toàn trình. 003E.3 expected/actual: NOT_PERFORMED.
+
+Reviewer dùng [sổ finding và điều kiện mở lại, mục 4](../docs/phase_3_validation_report.md) và [hồ sơ custody, mục 6](../docs/phase_3_human_uat_and_handoff.md) để rà rủi ro về danh tính gốc, issuer, receipt, membership, khoản, vị trí và publication. Giữ nguyên điều kiện kiểm lại từng finding đã ghi tại CHG-028. Việc mở lại cần quyền riêng của PO, phương pháp độc lập và khóa actual trước khi đối chiếu oracle. PO chịu trách nhiệm lưu custody ngoài repository gồm clean v1/v2, actual v1–v3, manifest, hồ sơ Reviewer và quyết định PO.
+
+**Trạng thái tại CHG-029.** Đã đóng 6/6 task (100%) và nghiệm thu 10/10 deliverable; task E giữ ngoại lệ CHG-028. Phase AC: 4/7 ACCEPTED, 1/7 PARTIAL, 1/7 NOT_VERIFIED, 1/7 PENDING. Phase 3 IN_PROGRESS, chờ Final Review và quyết định đóng phase riêng của PO. Phase 4 NOT_STARTED.
+
+### Đóng Phase 3 tại CHG-030
+
+Ngày 15/12/2026, ChatGPT Final Review Phase 3 kết luận **PASS — CONDITIONAL PHASE CLOSURE**. Theo «PAYRECON — PHASE 3 GOVERNANCE CLOSURE», PO phê duyệt **Phase 3 DONE WITH APPROVED EXCEPTIONS**. Kết quả Final Review ghi nhận khi đóng phase là **PASS WITH APPROVED EXCEPTIONS**. [Trạng thái các phase](phase_status.md) · [Quyết định CHG-030](change_log.md)
+
+**Phạm vi nghiệm thu.** 6/6 task A–F đã đóng (100%) và 10/10 deliverable được PO nghiệm thu. TASK-003E giữ DONE WITH APPROVED EXCEPTION, E-AC PARTIAL. HUMAN UAT cấp phase đạt 7/7 PASS theo xác nhận của PO tại CHG-029, gồm năm walkthrough và hai kiểm tra bổ sung. PO xác nhận đã rà hai vai trò và các grain trong tài liệu; chưa cung cấp locator và nhận xét chi tiết.
+
+| Phase AC | Quyết định cuối của PO | Phạm vi và điều kiện tại closure |
+|---|---|---|
+| P3-AC-01 | ACCEPTED | Hai vai trò, hai hợp đồng nguồn và các grain trong tài liệu. |
+| P3-AC-02 | ACCEPTED | Data Dictionary, Field Mapping và đường truy của đặc tả. |
+| P3-AC-03 | PARTIAL | Ngoại lệ cấp phase được PO duyệt. Đã có đặc tả DQ và fixture demo; chưa xác minh đầy đủ thực thi DQ toàn trình. |
+| P3-AC-04 | ACCEPTED | Truy vết tài liệu giữa yêu cầu, quy tắc, dữ liệu, scenario và đầu ra. |
+| P3-AC-05 | NOT_VERIFIED | Ngoại lệ cấp phase được PO duyệt. Chưa kiểm chứng raw-to-summary toàn trình cho bốn đầu ra và 13 nhóm KPI. |
+| P3-AC-06 | ACCEPTED | Đặc tả và fixture demo về OQ, giới hạn áp dụng và điều kiện chặn công bố. |
+| P3-AC-07 | ACCEPTED | Tại CHG-029, PO đã xác nhận HUMAN UAT và nghiệm thu TASK-003F. Quyết định đóng Phase 3 riêng của PO tại CHG-030 hoàn tất phần PENDING theo REV-003F-01. |
+
+**Tổng kết Phase AC.** 5/7 ACCEPTED (71,4%), 1/7 PARTIAL và 1/7 NOT_VERIFIED. Hai ngoại lệ P3-AC-03 và P3-AC-05 tiếp tục được ghi theo mức bằng chứng trên. Bộ expected đã freeze là đối chứng tài liệu. Actual v1–v3 giữ PARTIAL DELIVERY; 59/59 snapshot có raw projection checkpoint, 0/59 snapshot hoàn thành kiểm chứng nghiệp vụ toàn trình, 003E.3 expected/actual NOT_PERFORMED.
+
+**Đầu vào bàn giao cho Phase 4.** Phase 4–8 vẫn NOT_STARTED. Trong phạm vi Demo MVP A, bộ đặc tả đã nghiệm thu được bàn giao cùng điều kiện chặn và giới hạn xác minh tại [HUMAN UAT & Handoff, mục 5–6](../docs/phase_3_human_uat_and_handoff.md). OQ-F-01–13 tiếp tục OPEN theo owner và điều kiện từng dòng. DEC-001–007 và DEC-010 APPROVED, DEC-008/009 PROPOSED. REV-003E-11/12 và REV-003F-01–03 SATISFIED.
+
+| Finding chuyển tiếp | Rủi ro tồn dư | Điều kiện nếu PO cấp quyền mở lại |
+|---|---|---|
+| REV-003E-07 · OPEN | 171 record g lấy nhầm nội dung l, có thể quy sai gốc và Candidate. | Chủ nguồn và executor đối chiếu theo EV ID, item, dòng và snapshot cho đủ 171 record cùng các liên kết phụ thuộc. |
+| REV-003E-08 · OPEN | 88 record thay đổi hoặc tranh chấp thiếu issuer riêng, thẩm quyền của lời xác nhận còn mở. | Chủ phiếu xác minh issuer, scope và hiệu lực từng mục; executor và Reviewer kiểm cả 88 record. |
+| REV-003E-09 · OPEN | Receipt có thể kế thừa sai scope, version hoặc số dòng, làm sai coverage và quyết định công bố. | Chủ nguồn và custodian rà mọi receipt theo phía, scope/C/T/version, digest và số dòng, kể cả bản vắng, header-only, vùng lỗi và bốn biến thể v2. |
+| REV-003E-10 · OPEN | Chưa có kiểm chứng toàn trình về membership, khoản, vị trí, bốn đầu ra, 13 KPI và publication. | PO cấp quyền và phương pháp độc lập; executor hoàn tất rồi khóa actual trước khi custodian mở oracle. Reviewer kiểm thành phần trước tổng theo cùng scope/C/T/version. |
+
+Người khắc phục cụ thể chờ PO phân công nếu mở lại phạm vi. PO chịu trách nhiệm lưu custody ngoài repository, gồm clean v1/v2, actual v1–v3, manifest, biên nhận hiện có, hồ sơ Reviewer và quyết định PO. [Validation Report, mục 2 và 4](../docs/phase_3_validation_report.md) giữ căn cứ và giới hạn của từng checkpoint. Sau CHG-030, hồ sơ chờ ChatGPT Closure Review và quyền commit/push riêng của PO.
+
+### Acceptance Criteria cấp Phase 3
+
+| ID | Điều kiện nghiệm thu đã duyệt | Bằng chứng dự kiến |
+|---|---|---|
+| P3-AC-01 | Hai vai trò dùng được hai hợp đồng nguồn để kiểm bốn đầu ra. BA phân biệt grain của lần xuất, gốc, ứng viên, đơn vị, khoản và báo cáo. | 003A, walkthrough 003F |
+| P3-AC-02 | Đủ 18 BDR. Mọi trường nguồn/đích có định nghĩa, điều kiện sử dụng và đường truy. Mọi derived field có quy tắc được duyệt hoặc nhánh giữ mở. | 003B, đối chiếu hai chiều |
+| P3-AC-03 | Đủ 11 DQ có ca đạt/lỗi. Bảo toàn mã nguyên văn, VND chính xác, ngữ nghĩa thời gian, lần xuất, chứng từ và phiên bản. | 003C–E, raw và phiếu từng ca |
+| P3-AC-04 | Đủ 20 REQ, 26 BR và 79 cặp BR–BDR đúng loại ở hai chiều. Từ DQ/DT/KPI/UAT lần được tới field, scenario và đầu ra tương ứng. | Ma trận 003E và đối chiếu REV-F-06 |
+| P3-AC-05 | Cùng một bộ raw/evidence tại một scope, kỳ, T và version tái lập đủ bốn đầu ra và 13 nhóm KPI. Actual khớp expected theo thành viên, khoản, vị trí, giá trị, coverage và trạng thái công bố. | Manifest/expected 003D, actual độc lập 003E, PO tái kiểm |
+| P3-AC-06 | Đủ 13 OQ với owner, điều kiện và phần chặn cụ thể. Ca OQ-F-07–09 thể hiện đúng điều kiện chặn công bố. Ca OQ-F-11–13 dùng chứng từ/mô hình demo đã duyệt. | Sổ OQ trong handoff và các scenario bị ảnh hưởng |
+| P3-AC-07 | PO tự rà một cặp trực tiếp, một cầu nối, một ca thiếu/tranh chấp, một thay đổi phiên bản và một Summary. Có kết quả từng AC, quyết định nghiệm thu task và quyết định đóng phase riêng. | Phiếu HUMAN UAT và quyết định PO tại 003F |
+
+### Yêu cầu kiểm soát đã duyệt
+
+| ID | Yêu cầu và điểm kiểm |
+|---|---|
+| REV-P3-01 | Ghi owner, nguồn cung cấp, grain và cardinality của dữ liệu. Grain của vị trí Reason là **đơn vị × mã × vị trí**. |
+| REV-P3-02 | Chốt raw, evidence và expected trước khi tính actual. Tách outcome kỳ vọng khỏi input. Dùng Synthetic Data và W làm bộ đối chứng, bao gồm cả các trường hợp cố ý thiếu bằng chứng. |
+| REV-P3-03 | Kiểm thành viên, khoản, vị trí và version trước khi đối chiếu tổng. Tổng bằng nhau nhưng khác thành phần là sai khác cần ghi nhận. |
+| REV-P3-04 | Ghi riêng AI Verification, đánh giá của ChatGPT Reviewer, HUMAN UAT của PO, quyết định nghiệm thu task và quyết định đóng phase. 206 AI paper PASS là bằng chứng kiểm chứng trên giấy của Phase 2. |
+
+F25/E40 tái lập Summary từ chi tiết W đã phân loại. TASK-003D/E phải cung cấp đường truy liên tục từ raw I/P và phiếu qua từng đơn vị, outcome, basis và Reason đến Summary trên cùng bộ dữ liệu. [Giới hạn của bằng chứng Phase 2](../docs/phase_2_validation_report.md#nghiệm-thu-cuối-phase-2--chg-022) · [KPI Dictionary và W](../docs/phase_2_kpi_dictionary.md).
 
 ## Giai đoạn 4
 
