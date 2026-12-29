@@ -18,8 +18,8 @@
 | DEC-005 | So sánh hai mốc thời gian nào và khi nào báo lệch? | Phương án B · cửa sổ đối xứng 48 giờ liên tục giữa hai mốc thanh toán cùng sự kiện. | KH8 §7.1–7.3 · ĐH16 §6.3–6.5 (BR-05, BR-07), phụ lục A | Nhãn lệch thời gian, khoản chờ tiền về và kỳ báo cáo | APPROVED | Product Owner | 09/12/2026 | [Quyết định PO](#dec-005) |
 | DEC-006 | Thế nào là trùng và xử lý theo cấp nào? | Giữ mọi ghi nhận nguồn, phân loại theo bằng chứng. Chỉ nhập lại nguyên vẹn có đủ căn cứ mới cho phép tính chung ứng viên Matching. | KH8 §7.1–7.3, §10.1 · ĐH16 §5.2, §6.3–6.5, phụ lục B (UAT-03) | Nhập liệu, đối soát, số tiền và số lượng giao dịch | APPROVED | Product Owner | 09/12/2026 | [Quyết định PO](#dec-006) |
 | DEC-007 | Đo KPI và lập Business Summary của Demo MVP thế nào? | Đơn vị DEC-010, ba KPI chính trên Nᵢ, 13 nhóm, kỳ đối soát C và một phiên bản tại T. | KH8 §7–8, Phase 1, DEC-001–006/010 | KPI Dictionary, Summary, BR-E-01–07, UAT-E01–49 | APPROVED | Product Owner | 09/12/2026 | [Chỉ dẫn PO và nội dung đã duyệt](#dec-007) |
-| DEC-008 | Cây thư mục nào phù hợp với đầu ra đã chọn? | KH8 bố trí `src/payrecon/`, `app/`, `sql/`, `data/sample/` và bộ tài liệu đánh số. ĐH16 gợi ý `docs/ba/`, `docs/data/`, `data/synthetic/` và `dashboards/`. BA/PO chọn vị trí duy nhất cho mỗi loại tài liệu và dữ liệu giả lập, giữ sao kê thật ngoài Git. | KH8 §4–4.1, §5, §13 · ĐH16 §10.2, §16.3 | Vị trí tài liệu, mẫu dữ liệu và mã nguồn cho các task sau | PROPOSED | — | — | — |
-| DEC-009 | Công nghệ nào cần cho đầu ra đầu tiên và công nghệ nào để sau? | KH8 nêu Python, CLI, Streamlit và CSV cho demo rồi bổ sung PostgreSQL/Power BI. ĐH16 nêu FastAPI, PostgreSQL, React/Next.js cho sản phẩm và Streamlit cho prototype. Chốt công cụ cùng thời điểm áp dụng sau quyết định về phạm vi. | KH8 §1.3, §3, §6, §12 · ĐH16 §8.1–8.2, §11.2 | Kiến trúc, phụ thuộc, môi trường và kiểm thử | PROPOSED | — | — | — |
+| DEC-008 | Cây thư mục nào phù hợp với đầu ra đã chọn? | R1 — giữ cấu trúc repository hiện hành, bổ sung theo tiến độ. | KH8 §4–4.1, §5, §13 · ĐH16 §10.2, §16.3 | Vị trí tài liệu, mẫu dữ liệu và mã nguồn cho các task sau | APPROVED | Product Owner | 15/12/2026 | [Chỉ dẫn PO sau A.1 Final Review PASS](#dec-008) |
+| DEC-009 | Công nghệ nào cần cho đầu ra đầu tiên và công nghệ nào để sau? | S2 — Python + SQLite + Streamlit cho Demo MVP local, CLI dùng chung engine. | KH8 §1.3, §3, §6, §12 · ĐH16 §8.1–8.2, §11.2 | Kiến trúc, phụ thuộc, môi trường và kiểm thử | APPROVED | Product Owner | 15/12/2026 | [Chỉ dẫn PO sau A.1 Final Review PASS](#dec-009) |
 | DEC-010 | Phân loại kết quả, nhiều dấu hiệu và căn cứ rà soát như thế nào? | Một outcome có basis và mọi reason trên một đơn vị theo bảng quyết định của Demo MVP. | KH8 §7, Phase 1, DEC-001–006, TASK-002D | Results, Exception List, Traceability và Business Summary | APPROVED | Product Owner | 09/12/2026 | [Chỉ dẫn PO và phạm vi](#dec-010) |
 
 ## DEC-001
@@ -128,6 +128,34 @@ Giới hạn và câu hỏi còn mở về hiệu lực nguồn, hợp nhất kh
 - A = số RECONCILED / số đơn vị xác nhận trong phạm vi. B = (RECONCILED + EXPLAINED) / cùng mẫu. C dùng cùng tử B và mẫu chỉ gồm RECONCILED, EXPLAINED, EXCEPTION. Khuyến nghị B chính, A bổ sung, luôn tách các outcome gốc và công bố phần thiếu.
 - Tách phạm vi chưa rõ, OUT_OF_SCOPE, U trong phạm vi, U chưa rõ phạm vi, phân bố reason theo đơn vị và số vị trí. So ngày nội bộ, ngày đối tác và kỳ của lần rà; đề xuất kỳ lần rà với một snapshot có mốc rõ.
 - Đề xuất tổng tiền/độ phủ theo từng cơ sở, từng khoản có chứng từ và từng cặp đủ căn cứ. Xử lý mẫu số 0, tiền thiếu, làm tròn và lịch sử xem [KPI Dictionary và 18 nội dung trình PO](../docs/phase_2_kpi_dictionary.md). Liên quan BR-E-01–07, UAT-E01–43. Chưa có bằng chứng phê duyệt cho phương án đo lường.
+
+## DEC-008
+
+**APPROVED · Product Owner · 15/12/2026 · R1 — Cấu trúc repository.** PO chọn R1 trên phiếu DEC-008 theo «PO AUTHORIZATION — TASK-004A / A.2 DECISION RECORDING ONLY», mục 1 và 4, sau A.1 Architecture & Options Proposal, A.1 Targeted Revision và ChatGPT A.1 Final Review PASS được PO chấp nhận. REV-004A-A1-01/02/03 SATISFIED.
+
+Giữ governance tại `project-management/`, tài liệu Phase 0–4 tại các đường dẫn hiện hành và đã đăng ký, frozen dataset và verification pack Phase 3 cùng toàn bộ locator, lịch sử và bằng chứng nghiệm thu. R1 phù hợp repository hiện có, bảo toàn lịch sử Phase 0–3 và bảy đường dẫn Phase 4, giảm công tổ chức lại tài liệu, hỗ trợ phát triển tuần tự và portfolio BA/DA.
+
+Các vị trí triển khai dự kiến gồm `src/payrecon/`, `app/`, `tests/`, `sql/migrations/`, `data/sample/fixtures/`, `docs/reproduce.md`, `pyproject.toml`, dependency lock và cấu hình mẫu an toàn. Runtime artifacts, database thực thi, logs, exports, secrets và cấu hình local nằm ngoài Git. Vị trí local dự kiến gồm `private/runs/`, `private/logs/`, `exports/` và `.env`.
+
+PO quản lý custody của oracle độc lập, clean input, sealed actual và receipt kiểm chứng ngoài repository. Sự hiện diện của frozen pack trong repository chưa chứng minh môi trường isolation đã được thiết lập. Phê duyệt chỉ xác định cấu trúc. Việc tạo thư mục, tạo, di chuyển, đổi tên hoặc xóa tệp và sửa `.gitignore`, README hoặc AGENTS.md cần quyền riêng ở task/phase tương ứng.
+
+## DEC-009
+
+**APPROVED · Product Owner · 15/12/2026 · S2 — Python + SQLite + Streamlit.** PO chọn S2 trên phiếu DEC-009 theo «PO AUTHORIZATION — TASK-004A / A.2 DECISION RECORDING ONLY», mục 1 và 5, sau A.1 Architecture & Options Proposal, A.1 Targeted Revision và ChatGPT A.1 Final Review PASS được PO chấp nhận. REV-004A-A1-01/02/03 SATISFIED.
+
+- **Python** đảm nhiệm tiếp nhận nguồn, xử lý dữ liệu, DQ, Matching và reconciliation, Business Rules, Decision Table và tính KPI.
+- **SQLite và SQL** lưu raw/evidence local, quan hệ occurrence, Candidate, Unit và evidence, snapshot/version, lineage và KPI contribution. Transaction bảo đảm tính nhất quán khi chốt kết quả.
+- **Streamlit** cung cấp UI tiếng Việt để nhập nguồn, xem Reconciliation Results, Exception List, Source Traceability và Business Summary, lập báo cáo và export. CLI hỗ trợ chạy local và tái lập bằng cùng Business Rules engine với UI.
+
+Một ứng dụng local có sáu trách nhiệm C1–C6, 16 giao tiếp J01–J16 và một writer tại một thời điểm. Bảo toàn raw byte, ID nguyên văn gồm số 0 đầu, tính VND chính xác và loại trừ binary floating point khỏi phép tính tiền. Giữ từng evidence item, claim, issuer và effectivity, cùng scope/C/T/version, input manifest và predecessor. Phân biệt request, receipt, run, attempt và snapshot để rerun/retry không tạo receipt, snapshot hoặc contribution trùng. Hỗ trợ Scope Unit có tập Candidate rỗng khi đủ căn cứ phạm vi và bảo toàn điều kiện chặn công bố.
+
+S2 phù hợp workload local và hai vai trò mô phỏng, vận hành không cần database server hoặc external database. Truy vấn quan hệ và transaction giảm phần kiểm nhất quán nhiều tệp phải tự xây dựng, hỗ trợ truy từ contribution về member, Unit, Candidate khi có, occurrence và evidence, phù hợp mục tiêu portfolio BA/DA.
+
+Thiết kế tiếp theo phải kiểm soát kiểu dữ liệu, khóa, foreign keys, transaction, snapshot integrity, backup và restore của SQLite. Phiên bản Python/Streamlit, package, schema/migration, kiểu vật lý, cách lưu timezone, công cụ testing, NFR định lượng và cấu hình SQLite chi tiết còn để mở cho TASK-004B/C/E và phase triển khai được cấp quyền.
+
+PostgreSQL và external database, REST API riêng, React/Next.js, Docker, cloud deployment, Power BI/Tableau hoặc BI ngoài và microservices được hoãn ngoài Demo MVP hiện tại. PO quyết định riêng nếu đổi stack hoặc mở rộng phạm vi.
+
+Hai quyết định chỉ ghi nhận lựa chọn của PO. Reviewer PASS áp dụng cho bằng chứng thiết kế A.1. Chưa triển khai hoặc kiểm thử stack. A.3 cần quyền riêng, U1–U7 chưa thực hiện, A-AC-01–07, TASK-004A và P4-AC-01 chưa được nghiệm thu. Xem [CHG-032](change_log.md).
 
 ## Ghi nhận quyết định về sau
 
