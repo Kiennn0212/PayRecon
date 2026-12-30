@@ -1,6 +1,6 @@
 # Trạng thái các giai đoạn PayRecon
 
-Giai đoạn 0–2 `DONE`. Giai đoạn 3 `DONE` WITH APPROVED EXCEPTIONS theo CHG-030. Đã đóng 6/6 task (100%), nghiệm thu 10/10 deliverable và 5/7 Phase AC (71,4%). Giai đoạn 4 `IN_PROGRESS` theo CHG-031. Giai đoạn 5–8 `NOT_STARTED`.
+Giai đoạn 0–2 `DONE`. Giai đoạn 3 `DONE WITH APPROVED EXCEPTIONS` theo CHG-030, đã đóng 6/6 task, nghiệm thu 10/10 deliverable và 5/7 Phase AC. Giai đoạn 4 `DONE` theo CHG-039, đã đóng 6/6 task, nghiệm thu 7/7 deliverable và 7/7 Phase AC. Giai đoạn 5–8 `NOT_STARTED`.
 
 | Giai đoạn | Tên dự kiến | Trạng thái | Công việc và tiêu chí nghiệm thu |
 |---|---|---|---|
@@ -43,5 +43,6 @@ Giai đoạn 0–2 `DONE`. Giai đoạn 3 `DONE` WITH APPROVED EXCEPTIONS theo C
 - **CHG-023 · 10/12/2026.** Tại «PAYRECON — PHASE 3 GOVERNANCE ACTIVATION», sau PLAN REVIEW PASS của ChatGPT Reviewer, PO xác nhận PLAN APPROVED và GOVERNANCE ACTIVATION AUTHORIZED. Giai đoạn 3 chuyển từ `NOT_STARTED` sang `IN_PROGRESS`. Quyền hiện tại chỉ gồm ba hồ sơ quản trị. Sáu task và các AC chờ nghiệm thu. [PLAN đã duyệt và các yêu cầu kiểm soát](phase_checklist.md#giai-đoạn-3) · [Nhật ký thay đổi](change_log.md).
 - **CHG-030 · 15/12/2026.** Sau ChatGPT Final Review Phase 3, PO duyệt chuyển Phase 3 từ IN_PROGRESS sang DONE WITH APPROVED EXCEPTIONS. P3-AC-03 PARTIAL và P3-AC-05 NOT_VERIFIED là hai ngoại lệ cấp phase. P3-AC-07 ACCEPTED khi PO ra quyết định closure riêng. [Quyết định cuối của PO](phase_checklist.md#đóng-phase-3-tại-chg-030) · [Change log](change_log.md).
 - **CHG-031 · 15/12/2026.** Theo «PO AUTHORIZATION — PHASE 4 GOVERNANCE ACTIVATION ONLY», sau ChatGPT Final PLAN Review PASS, PO duyệt Final Revised PLAN và kích hoạt Phase 4 từ NOT_STARTED sang IN_PROGRESS. Sáu task A–F đều NOT_STARTED, bảy deliverable chưa thực hiện và 0/7 Phase AC được nghiệm thu. Chờ PO cấp quyền lập PLAN TASK-004A.
+- **CHG-039 · 30/12/2026.** Human PO nghiệm thu đủ bảy tiêu chí và quyết định đóng Giai đoạn 4 — Thiết kế giải pháp, chuyển từ `IN_PROGRESS` sang `DONE`. PO chấp nhận các giới hạn đã công bố và giữ nguyên ngoại lệ Giai đoạn 3. [Hồ sơ nghiệm thu và bàn giao thiết kế](phase_checklist.md#phase-4-chg-039).
 - Khi PO chỉ định thay đổi trạng thái, ghi giai đoạn, trạng thái cũ và mới, ngày và tham chiếu đến chỉ dẫn của PO tại mục này, rồi cập nhật dòng tương ứng trong bảng. Chỉ PO xác nhận `APPROVED` hoặc `DONE` và quyết định chuyển giai đoạn.
 - Đối chiếu căn cứ nghiệp vụ tại [Sổ quyết định](decision_log.md), thay đổi phạm vi tại [Nhật ký thay đổi](change_log.md) và thẩm quyền nghiệm thu tại [AGENTS.md](../AGENTS.md).

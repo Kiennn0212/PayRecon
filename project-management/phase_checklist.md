@@ -402,7 +402,7 @@ F25/E40 tái lập Summary từ chi tiết W đã phân loại. TASK-003D/E ph�
 - **Đầu vào** — Yêu cầu nghiệp vụ, dữ liệu và tiêu chí nghiệm thu đã duyệt.
 - **Công việc và đầu ra** — Thiết kế hệ thống, luồng dữ liệu và giao diện tiếng Việt cho việc nhập dữ liệu, xem kết quả và rà soát ngoại lệ. Trình phương án cấu trúc và công nghệ tại DEC-008, DEC-009.
 - **Tiêu chí nghiệm thu dự kiến** — Mỗi lựa chọn có căn cứ, phạm vi áp dụng và quyết định của PO. Các luồng giao diện truy được về tình huống nghiệp vụ.
-- **Bằng chứng nghiệm thu** — Chờ thiết kế, bản phác thảo giao diện và quyết định của PO.
+- **Bằng chứng nghiệm thu** — PO đã nghiệm thu 7/7 tài liệu thiết kế, gồm cả bản phác thảo giao diện, và 7/7 tiêu chí cấp giai đoạn. [Hồ sơ đóng Phase 4 tại CHG-039](#phase-4-chg-039) ghi kết quả HUMAN UAT cấp thiết kế và quyết định của PO.
 
 ### Activation tại CHG-031 · 15/12/2026
 
