@@ -9,14 +9,28 @@ Các quy tắc này bắt buộc đối với mọi task và mọi giai đoạn 
 
 ## Quy trình cho mỗi task
 
-**PLAN → HUMAN APPROVAL → IMPLEMENT → TEST → HUMAN UAT → ACCEPT / REWORK**
+Giai đoạn 5–8 áp dụng Workflow v2.0 theo CHG-041. Ba cổng sau áp dụng cho từng task. Quyền hẹp hơn do PO cấp luôn được ưu tiên.
 
-1. **PLAN** — Trước khi sửa bất kỳ tệp nào, AI trình bày mục tiêu, yêu cầu, phạm vi, danh sách tệp dự kiến tạo hoặc chỉnh sửa, tiêu chí nghiệm thu (Acceptance Criteria) và cách kiểm tra.
-2. **HUMAN APPROVAL** — PO xem xét kế hoạch. Chỉ bắt đầu triển khai khi PO đã phê duyệt. Nếu phát sinh thay đổi phạm vi hoặc quy tắc nghiệp vụ, AI trình lại phần thay đổi và chờ PO duyệt trước khi thực hiện phần đó.
-3. **IMPLEMENT** — AI thực hiện phần việc và thay đổi các tệp đã được duyệt.
-4. **TEST** — AI chạy các kiểm tra phù hợp với task, đối chiếu kết quả thực tế với từng tiêu chí nghiệm thu và ghi rõ phần chưa kiểm tra.
-5. **HUMAN UAT** — AI gửi báo cáo, dừng và chờ PO nghiệm thu. Nếu còn vướng mắc khiến task chưa sẵn sàng nghiệm thu, AI báo `BLOCKED` cùng lý do.
-6. **ACCEPT / REWORK** — PO nghiệm thu hoặc yêu cầu làm lại. Khi cần làm lại, AI lập kế hoạch cho phần cần sửa và thực hiện theo cùng quy trình.
+### Gate 1 — PO duyệt PLAN và cấp quyền thực thi
+
+- **WF-01 — Phạm vi.** Trước khi sửa tệp, Codex trình mục tiêu, yêu cầu, phạm vi, các subtask, danh sách tệp tạo hoặc sửa, tiêu chí nghiệm thu (AC) và cách kiểm tra. ChatGPT review độc lập PLAN. Chỉ triển khai khi PO duyệt và cấp quyền thực thi. Khi có quyền cho cả task, Codex được làm liên tục các subtask đã duyệt. Quyền PLAN ONLY chỉ cho phép lập kế hoạch.
+- **WF-07 — Ngữ cảnh.** Ưu tiên đọc trực tiếp repository tại phiên bản đã xác định. Chỉ chuyển tài liệu bổ sung cần thiết. Giữ ZIP bàn giao tích lũy cuối mỗi giai đoạn. Phiên cần cách ly oracle chỉ nhận đầu vào sạch được phép, không nhận ZIP đầy đủ, kết quả kỳ vọng hoặc quyền đọc nguồn chứa oracle.
+
+### Triển khai và kiểm thử trước HUMAN UAT
+
+- **WF-02 — Tự sửa kỹ thuật.** Trong phạm vi, tệp và quyền đã duyệt, Codex được viết code, debug, sửa định dạng, refactor, sửa logic theo quy tắc đã chốt, bổ sung test và chạy lại mà không cần duyệt từng vòng. Không sửa expected result, làm yếu hoặc bỏ kiểm tra để đạt PASS.
+- **WF-03 — Giới hạn.** Tối đa ba vòng sửa và kiểm tra lại liên tiếp cho cùng nguyên nhân. Nếu vẫn lỗi, dừng phần bị ảnh hưởng, báo `BLOCKED`, nêu nguyên nhân, các cách đã thử, kết quả và hướng xử lý. Khi gặp điều kiện dừng bên dưới, dừng ngay và chờ PO.
+- **WF-04 — Kiểm thử.** Ưu tiên kiểm thử tự động phù hợp với task, gồm unit, integration, regression, kiểm tra dữ liệu, quy tắc nghiệp vụ và smoke test. Đối chiếu kết quả thực tế với từng AC, ghi rõ phần chưa chạy. Giữ phạm vi kiểm thử tích hợp riêng của Giai đoạn 6.
+- **WF-05 — Review độc lập.** ChatGPT review PLAN, quyết định nghiệp vụ hoặc kiến trúc, vấn đề vượt quyền, kết quả tổng thể task và hồ sơ trước khi đóng giai đoạn. Nếu review phát hiện lỗi kỹ thuật trong quyền hiện có, áp dụng WF-02 và WF-03 rồi trình lại kết quả.
+
+### Gate 2 — HUMAN UAT và nghiệm thu
+
+- **WF-06 — Báo cáo.** Sau review, Codex gửi báo cáo bảy mục bên dưới và dừng. Có thể tách bằng chứng dài khỏi tóm tắt nếu truy cập được theo đúng quyền. PO thực hiện HUMAN UAT và quyết định ACCEPT hoặc REWORK. Khi PO yêu cầu làm lại, trình PLAN cho phần sửa và quay lại Gate 1.
+
+### Gate 3 — PO duyệt đóng task
+
+- Sau nghiệm thu, trình đề xuất đóng task. Chỉ cập nhật hồ sơ quản trị khi PO duyệt đóng và cấp quyền tương ứng. Việc đóng task không cấp quyền mở task hoặc giai đoạn tiếp theo.
+- **WF-08 — Bảo toàn quyết định.** Giữ nguyên phạm vi Demo MVP, trạng thái DEC-001–010, kiến trúc, quy tắc nghiệp vụ, KPI, AC lịch sử, dữ liệu đóng băng DS-01/SC-00/v1, ngoại lệ, finding và OQ. Thay đổi phạm vi, tệp ngoài PLAN, kiến trúc, stack, dependency ngoài PLAN, nghiệp vụ, KPI, AC, dữ liệu đóng băng hoặc kết quả kỳ vọng phải trình PO duyệt riêng trước khi thực hiện.
 
 ## Quản lý giai đoạn và quyết định
 
@@ -39,7 +53,7 @@ Các quy tắc này bắt buộc đối với mọi task và mọi giai đoạn 
 ## Kiểm soát kỹ thuật và Git
 
 - Không tự xóa hoặc ghi đè tài liệu hiện có.
-- Chỉ commit, push, merge hoặc deploy khi PO cho phép thực hiện thao tác tương ứng.
+- Chỉ stage, commit, push, merge hoặc deploy khi PO cho phép thực hiện thao tác tương ứng.
 - Không tự cài package ngoài phạm vi task đã được duyệt.
 - Không đưa dữ liệu nhạy cảm lên repository GitHub công khai.
 
@@ -52,7 +66,7 @@ Mỗi báo cáo gửi PO phải ghi đủ các mục sau.
 3. Kết quả thực hiện.
 4. Các kiểm thử đã chạy và kết quả thực tế.
 5. Từng Acceptance Criterion và kết quả đối chiếu.
-6. Vấn đề còn tồn tại hoặc phần chưa kiểm chứng.
+6. Lỗi đã tự sửa, rủi ro, vấn đề còn tồn tại hoặc phần chưa kiểm chứng.
 7. Trạng thái `READY FOR UAT` hoặc `BLOCKED`. AI dừng sau khi báo cáo để chờ PO.
 
 ## Source of Truth — Căn cứ triển khai
